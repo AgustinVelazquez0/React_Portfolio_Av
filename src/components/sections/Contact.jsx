@@ -5,14 +5,52 @@ import { useTranslation } from "../../hooks/useTranslation";
 
 function Contact() {
   const { t } = useTranslation();
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [companyWebsite, setCompanyWebsite] = useState(""); // honeypot
+  const [status, setStatus] = useState({ state: "idle", error: "" }); // idle | sending | sent | error
 
-  const sendMessage = () => {
+  const sendWhatsAppMessage = () => {
     const phoneNumber = "+59898661715";
     window.open(
       `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`,
       "_blank"
     );
+  };
+
+  const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
+
+  const sendToApi = async () => {
+    setStatus({ state: "sending", error: "" });
+    try {
+      const res = await fetch(`${apiBaseUrl}/api/contact`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          companyWebsite, // honeypot
+        }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data?.error || "No se pudo enviar el mensaje.");
+      }
+
+      setStatus({ state: "sent", error: "" });
+      setName("");
+      setEmail("");
+      setMessage("");
+      setCompanyWebsite("");
+    } catch (e) {
+      setStatus({
+        state: "error",
+        error: e?.message || "No se pudo enviar el mensaje.",
+      });
+    }
   };
 
   const openWhatsApp = () => {
@@ -196,11 +234,49 @@ function Contact() {
             </h3>
             <p className="text-neutral-600 dark:text-neutral-400">
               {t("contact.messageDescription") ||
-                "Escribe tu mensaje y te contactaremos por WhatsApp"}
+                "Escribe tu mensaje y lo recibiré directo (guardado en mi base de datos)."}
             </p>
           </div>
 
           <div className="space-y-6">
+            {/* Honeypot (anti-bots) */}
+            <input
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              value={companyWebsite}
+              onChange={(e) => setCompanyWebsite(e.target.value)}
+              className="hidden"
+              aria-hidden="true"
+            />
+
+            {/* Nombre */}
+            <div>
+              <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-2">
+                {t("contact.nameLabel") || "Tu nombre"}
+              </label>
+              <input
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder={t("contact.namePlaceholder") || "Nombre y apellido"}
+                className="w-full px-4 py-3 bg-neutral-200 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 rounded-lg text-neutral-900 dark:text-white placeholder-neutral-500 dark:placeholder-neutral-400 focus:border-neutral-500 dark:focus:border-neutral-600 focus:ring-2 focus:ring-neutral-400/20 dark:focus:ring-neutral-500/20 focus:outline-none transition-all duration-300"
+              />
+            </div>
+
+            {/* Email */}
+            <div>
+              <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-2">
+                Email
+              </label>
+              <input
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                type="email"
+                placeholder={t("contact.emailPlaceholder") || "tu@email.com"}
+                className="w-full px-4 py-3 bg-neutral-200 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 rounded-lg text-neutral-900 dark:text-white placeholder-neutral-500 dark:placeholder-neutral-400 focus:border-neutral-500 dark:focus:border-neutral-600 focus:ring-2 focus:ring-neutral-400/20 dark:focus:ring-neutral-500/20 focus:outline-none transition-all duration-300"
+              />
+            </div>
+
             {/* Textarea para el mensaje */}
             <div>
               <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-2">
@@ -223,8 +299,8 @@ function Contact() {
             <motion.button
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              onClick={sendMessage}
-              disabled={!message.trim()}
+              onClick={sendToApi}
+              disabled={!message.trim() || status.state === "sending"}
               className="w-full bg-neutral-700 hover:bg-neutral-800 dark:bg-neutral-600 dark:hover:bg-neutral-700 text-white font-semibold py-4 px-6 rounded-lg transition-all duration-300 flex items-center justify-center space-x-2 shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <svg
@@ -240,8 +316,31 @@ function Contact() {
                   d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"
                 />
               </svg>
-              <span>{t("contact.submitButton") || "Enviar Mensaje"}</span>
+              <span>
+                {status.state === "sending"
+                  ? t("contact.sending") || "Enviando..."
+                  : t("contact.submitButton") || "Enviar Mensaje"}
+              </span>
             </motion.button>
+
+            {status.state === "sent" && (
+              <div className="text-sm text-center text-neutral-700 dark:text-neutral-200">
+                {t("contact.sentOk") || "¡Listo! Mensaje enviado correctamente."}
+              </div>
+            )}
+
+            {status.state === "error" && (
+              <div className="text-sm text-center text-red-600">
+                {status.error}{" "}
+                <button
+                  type="button"
+                  className="underline ml-1"
+                  onClick={sendWhatsAppMessage}
+                >
+                  {t("contact.sendByWhatsApp") || "Enviar por WhatsApp"}
+                </button>
+              </div>
+            )}
 
             {/* Información adicional */}
             <div className="mt-6 p-4 bg-neutral-200 dark:bg-neutral-800 rounded-lg border-l-4 border-neutral-400 dark:border-neutral-600">

@@ -9,6 +9,7 @@ import {
   FaBriefcase, 
   FaGraduationCap, 
   FaRocket, 
+  FaComments,
   FaEnvelope 
 } from "react-icons/fa";
 
@@ -23,6 +24,7 @@ function Sidebar({ onSectionChange }) {
     { id: "experience", label: t("nav.experience"), icon: FaBriefcase },
     { id: "certifications", label: t("nav.certifications"), icon: FaGraduationCap },
     { id: "projects", label: t("nav.projects"), icon: FaRocket },
+    { id: "guestbook", label: t("nav.guestbook"), icon: FaComments },
     { id: "contact", label: t("nav.contact"), icon: FaEnvelope },
   ];
 

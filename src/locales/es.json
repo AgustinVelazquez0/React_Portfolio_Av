@@ -6,9 +6,27 @@
     "experience": "Experiencia",
     "technologies": "Tecnologías",
     "certifications": "Certificaciones",
+    "guestbook": "Comentarios",
     "contact": "Contacto",
     "navigation": "Navegación",
     "sectionsDescription": "Secciones del portafolio"
+  },
+  "guestbook": {
+    "title": "Guestbook",
+    "leaveTitle": "Dejá un comentario",
+    "leaveDesc": "Se guarda en MongoDB Atlas a través de mi API.",
+    "nameLabel": "Nombre (opcional)",
+    "namePlaceholder": "Tu nombre",
+    "messageLabel": "Comentario",
+    "messagePlaceholder": "Dejá feedback, una idea, o lo que te pareció el portfolio…",
+    "limit": "Máximo 400 caracteres.",
+    "submit": "Publicar",
+    "sending": "Enviando...",
+    "latest": "Últimos comentarios",
+    "refresh": "Actualizar",
+    "loading": "Cargando...",
+    "empty": "Todavía no hay comentarios. Sé el primero.",
+    "anonymous": "Anónimo"
   },
   "hero": {
     "title": "Desarrollador Full Stack",

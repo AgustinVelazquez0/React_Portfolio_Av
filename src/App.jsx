@@ -9,6 +9,7 @@ const Technologies = lazy(() => import("./components/sections/Technologies"));
 const Experience = lazy(() => import("./components/sections/Experience"));
 const Projects = lazy(() => import("./components/sections/Projects"));
 const Contact = lazy(() => import("./components/sections/Contact"));
+const Guestbook = lazy(() => import("./components/sections/Guestbook"));
 const Certifications = lazy(() =>
   import("./components/sections/Certifications.jsx")
 );
@@ -25,7 +26,15 @@ function App() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ["hero", "technologies", "experience", "certifications", "projects", "contact"];
+      const sections = [
+        "hero",
+        "technologies",
+        "experience",
+        "certifications",
+        "projects",
+        "guestbook",
+        "contact",
+      ];
       const scrollPosition = window.scrollY + 200;
 
       for (let i = sections.length - 1; i >= 0; i--) {
@@ -119,6 +128,7 @@ function App() {
             <Experience />
             <Certifications />
             <Projects />
+            <Guestbook />
             <Contact />
           </Suspense>
         </div>
