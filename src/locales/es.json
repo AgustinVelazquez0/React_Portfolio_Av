@@ -163,7 +163,7 @@
     "showLess": "Mostrar menos",
     "items": [
       {
-        "year": "06/2025 — Presente",
+        "year": "06/2025 — 12/2026",
         "role": "Desarrollador Full-Stack",
         "company": "Mental",
         "description": "Desarrollo y mantenimiento de la app mobile de bienestar y meditación (React Native / Expo), publicada en App Store y Google Play. Desarrollo de la plataforma web (React Native Web / Next.js) con reproductor de audio avanzado, descargas offline y suscripciones con RevenueCat. Integración de OneSignal, Sentry, i18next y autenticación JWT. Estado con Zustand + TanStack Query. Deploy continuo en Vercel."

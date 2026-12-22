@@ -104,8 +104,8 @@ export function localAnswer(question, lang = "es") {
   if (/(mental)/i.test(q)) {
     const w = CV_FACTS.currentWork;
     return isEs
-      ? `Desde ${w.since} es ${w.role} en Mental: app React Native publicada en stores, plataforma web React Native Web/Next.js, integración de RevenueCat (subs), OneSignal (push), Sentry (errors) y i18next. Estado con Zustand + TanStack Query.`
-      : `Since ${w.since} he's a ${w.role} at Mental: React Native app published in stores, React Native Web/Next.js web platform, integration of RevenueCat (subs), OneSignal (push), Sentry (errors) and i18next. State with Zustand + TanStack Query.`;
+      ? `De ${w.since} a 12/2026 fue ${w.role} en Mental: app React Native publicada en stores, plataforma web React Native Web/Next.js, integración de RevenueCat (subs), OneSignal (push), Sentry (errors) y i18next. Estado con Zustand + TanStack Query.`
+      : `From ${w.since} to 12/2026 he was a ${w.role} at Mental: React Native app published in stores, React Native Web/Next.js web platform, integration of RevenueCat (subs), OneSignal (push), Sentry (errors) and i18next. State with Zustand + TanStack Query.`;
   }
 
   if (/(agent|agente|ia|ai|llm|openai|tool)/i.test(q)) {

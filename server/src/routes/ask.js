@@ -87,7 +87,7 @@ const CV_KNOWLEDGE = `
 Agustin Velazquez — Full-Stack Engineer, Montevideo, Uruguay.
 Email: agubolso2@gmail.com. LinkedIn: agustin-velazquez-dev.
 
-CURRENT WORK (since 06/2025):
+MOST RECENT ROLE (06/2025 to 12/2026):
 - Full-Stack Developer at Mental.
 - React Native/Expo app published on App Store and Google Play.
 - React Native Web / Next.js platform with offline audio, RevenueCat subs,
