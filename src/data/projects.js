@@ -117,7 +117,7 @@ export const PROJECTS = [
     descriptionKey: "projects.MOBILE_APPS.mental.description",
     metric: { value: "2", unit: "stores", labelKey: "projects.metric.stores" },
     qr: {
-      url: "https://www.mental.app/descarga",
+      url: "https://apps.apple.com/us/app/mental-hipnosis-personalizada/id6740008581",
       labelKey: "projects.MOBILE_APPS.mental.qrText",
     },
     tech: [
